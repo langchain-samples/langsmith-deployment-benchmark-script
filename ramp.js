@@ -16,6 +16,7 @@ const LANGSMITH_API_KEY = __ENV.LANGSMITH_API_KEY;
 const LOAD_SIZE = parseInt(__ENV.LOAD_SIZE || '500');
 const LEVELS = parseInt(__ENV.LEVELS || '2');
 const PLATEAU_DURATION = parseInt(__ENV.PLATEAU_DURATION || '300');
+const STATEFUL = __ENV.STATEFUL === 'true';
 
 const stages = [];
 for (let i = 1; i <= LEVELS; i++) {
@@ -57,6 +58,11 @@ export default function() {
   let result;
   try {
     let url = `${BASE_URL}/runs/wait`;
+    if (STATEFUL) {
+      const response = http.post(`${BASE_URL}/threads`, '{}', requestParams);
+      const threadId = response.json().thread_id;
+      url = `${BASE_URL}/threads/${threadId}/runs/stream`;
+    }
     const payload = JSON.stringify({
       assistant_id: "benchmark", // TODO: Replace this with your assistant ID
       input: {}, // TODO: Replace this with the expecte input for your assistant

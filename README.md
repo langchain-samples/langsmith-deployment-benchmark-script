@@ -17,6 +17,7 @@ This directory contains k6 + node benchmark tooling for LangGraph API.
     - `LOAD_SIZE` - The number of virtual users to add gradually every 60 seconds. Default 500.
     - `LEVELS` - The number of times to increase the load. Default 2.
     - `PLATEAU_DURATION` - The number of seconds to hold the maximum number of virtual users (LOAD_SIZE * LEVELS). Default 300.
+    - `STATEFUL` - Should the run create a thread and persist checkpoints during the run. Default false.
   - **Example:**
     - `LOAD_SIZE=300 LEVELS=3 make benchmark-ramp` (60 seconds going from 0 -> 300 VUs, 60 seconds going from 300 -> 600 VUs, 60 seconds going from 600 -> 900 VUs, 900 VUs for 300s, 60s going from 900 -> 0 VUs)
 
